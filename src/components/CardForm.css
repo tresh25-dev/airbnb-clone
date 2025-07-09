@@ -1,0 +1,81 @@
+.card-form {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  max-width: 380px;
+  margin: 36px auto;
+  padding: 32px 28px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.card-form h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  color: #222;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card-form input[type="text"] {
+  padding: 12px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fafbfc;
+  transition: border 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.card-form input[type="text"]:focus {
+  border-color: #008489;
+  box-shadow: 0 0 0 2px #e0f7fa;
+}
+
+.card-form .error-msg {
+  color: #d32f2f;
+  background: #fff0f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+  margin: 0;
+  text-align: center;
+}
+
+.card-form .submit-payment {
+  margin-top: 8px;
+  padding: 13px 0;
+  background: linear-gradient(90deg, #008489 60%, #00bfae 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,132,137,0.08);
+}
+
+.card-form .submit-payment:hover {
+  background: linear-gradient(90deg, #00706e 60%, #009e8e 100%);
+}
+
+@media (max-width: 500px) {
+  .card-form {
+    max-width: 98vw;
+    padding: 18px 6vw;
+  }
+}
+
+.card-error-message {
+  color: #d32f2f;
+  background: #fff0f0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  margin-top: 18px;
+  text-align: center;
+}
