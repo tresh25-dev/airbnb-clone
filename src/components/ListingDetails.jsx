@@ -35,6 +35,18 @@ const ListingDetails = () => {
   const goNext = () => setSelectedImageIndex((prev) => (prev === listing.images.length - 1 ? 0 : prev + 1));
   const goPrev = () => setSelectedImageIndex((prev) => (prev === 0 ? listing.images.length - 1 : prev - 1));
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (selectedImageIndex !== null) {
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowRight") goNext();
+        if (e.key === "ArrowLeft") goPrev();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImageIndex]);
+
   const submitReview = () => {
     if (rating > 0 && reviewerName.trim() && reviewText.trim()) {
       setReviews([{ name: reviewerName, rating, text: reviewText }, ...reviews]);
@@ -67,21 +79,22 @@ const ListingDetails = () => {
       )}
 
       {selectedImageIndex !== null && (
-        <div className="modal">
-          <button className="modal-close" onClick={closeModal}>
-            &times;
-          </button>
-          <button className="modal-nav left" onClick={goPrev}>
-            &#10094;
-          </button>
-          <img src={listing.images[selectedImageIndex]} alt="Fullscreen View" className="modal-img" />
-          <button className="modal-nav right" onClick={goNext}>
-            &#10095;
-          </button>
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <button className="modal-close" onClick={closeModal}>
+              &times;
+            </button>
+            <button className="modal-arrow left" onClick={goPrev}>
+              &#10094;
+            </button>
+            <img src={listing.images[selectedImageIndex]} alt="Fullscreen View" className="modal-img" />
+            <button className="modal-arrow right" onClick={goNext}>
+              &#10095;
+            </button>
+          </div>
         </div>
       )}
 
-      {/* ✅ Book Now Button + Calendar */}
       <div className="booking-section">
         <button className="book-btn" onClick={() => setShowCalendar(true)}>
           Book Now
@@ -110,8 +123,7 @@ const ListingDetails = () => {
                     price: listing.price,
                     date: bookingDate,
                   },
-
-                  replace: true,  // Use replace to avoid adding this page to history
+                  replace: true,
                 });
               }}
             >
@@ -121,7 +133,6 @@ const ListingDetails = () => {
         )}
       </div>
 
-      {/* ⭐ Review Input Section */}
       <div className="reviews-section">
         <h2 className="reviews-heading">Leave a Review</h2>
 
